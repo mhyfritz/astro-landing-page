@@ -42,7 +42,7 @@ A simple, responsive landing page template built with [Astro](https://astro.buil
 | 📱 **Responsive design** | Adapts layout, images, and typography across screen sizes. |
 | 🔤 **Self-hosted fonts** | Loads `Inter` via Astro's built-in Fonts API (Fontsource). |
 | 📦 **Content Collections** | Typed JSON entries for the showcase grid, validated with Zod (`src/content.config.ts`). |
-| 🧩 **Icons** | Local SVGs and Iconify sets (`mdi`, `fa-brands`) powered by [Astro Icon](https://www.astroicon.dev/). |
+| 🧩 **Icons** | Local SVGs and Iconify sets (`mdi`, `fa7-brands`) powered by [Astro Icon](https://www.astroicon.dev/). |
 | ♿ **Accessibility & SEO** | Semantic HTML, skip-to-content link, `prefers-reduced-motion` support, canonical URL, and Open Graph / Twitter metadata. |
 | 💅 **Prettier setup** | Pre-configured with [prettier-plugin-astro](https://github.com/withastro/prettier-plugin-astro) and [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss). |
 

@@ -15,7 +15,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@iconify-json/fa-brands": "^1.2.2",
+    "@iconify-json/fa7-brands": "^1.2.4",
     "@iconify-json/mdi": "^1.2.3",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.3",
