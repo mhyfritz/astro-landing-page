@@ -16,4 +16,60 @@
     @apply bg-clip-text text-transparent;
     @apply bg-linear-to-br from-indigo-500 via-fuchsia-500 to-pink-500;
   }
+
+  .content-surface {
+    position: relative;
+    background-image:
+      radial-gradient(
+        ellipse 60% 35rem at 50% 0%,
+        color-mix(in oklab, var(--theme-secondary) 10%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 50% 30rem at 85% 42%,
+        color-mix(in oklab, var(--theme-primary) 7%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 50% 30rem at 15% 75%,
+        color-mix(in oklab, var(--theme-secondary) 7%, transparent),
+        transparent 70%
+      );
+  }
+
+  .content-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+      circle,
+      color-mix(in oklab, var(--theme-text) 12%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 5%,
+      black 95%,
+      transparent 100%
+    );
+  }
+
+  .content-surface::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklab, var(--theme-secondary) 45%, transparent) 30%,
+      color-mix(in oklab, var(--theme-primary) 45%, transparent) 70%,
+      transparent 100%
+    );
+  }
 }
