@@ -1,7 +1,6 @@
 @layer base {
   a,
-  button,
-  .btn {
+  button {
     @apply transition-colors duration-200 motion-reduce:transition-none;
     @apply hover:text-secondary;
     @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary;
