@@ -34,7 +34,7 @@ const sizes = "(min-width: 640px) 42vw, 67vw";
       class="w-2/3 max-w-3xl self-start sm:w-10/12 sm:self-auto sm:justify-self-start"
     >
       <Image
-        class="h-full w-full object-cover"
+        class="size-full object-cover"
         src={astronautImage}
         widths={widths}
         sizes={sizes}
@@ -66,7 +66,7 @@ const sizes = "(min-width: 640px) 42vw, 67vw";
   }
 
   #astronaut {
-    animation: float linear 2.5s infinite alternate;
+    animation: float ease-in-out 2.5s infinite alternate;
   }
 
   @media (prefers-reduced-motion: reduce) {

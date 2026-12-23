@@ -9,7 +9,7 @@ import { Icon } from "astro-icon/components";
 <button
   id="theme-switcher"
   type="button"
-  class="invisible -ml-12 origin-[right_center] scale-0 transition-[scale,margin,visibility] duration-500 motion-reduce:transition-none"
+  class="invisible -ml-12 origin-right scale-0 transition-[color,scale,margin,visibility] duration-500 group-data-fixed/header:visible group-data-fixed/header:ml-0 group-data-fixed/header:scale-100 motion-reduce:transition-none"
 >
   <span id="icon-theme-light">
     <Icon
@@ -113,11 +113,3 @@ import { Icon } from "astro-icon/components";
 
   updateIcon(false);
 </script>
-
-<style>
-  @reference "../styles/index.css";
-
-  :global(.fixed-header) #theme-switcher {
-    @apply visible ml-0 scale-100;
-  }
-</style>

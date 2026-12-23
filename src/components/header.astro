@@ -18,9 +18,9 @@ const navItems: Array<NavItem> = [
 
 <header
   id="page-header"
-  class="absolute top-[100svh] z-20 flex w-full -translate-y-full items-center justify-between border-b border-transparent px-8 py-4 text-white"
+  class="group/header data-fixed:border-default data-fixed:bg-default data-fixed:text-default absolute top-[100svh] z-20 flex w-full -translate-y-full items-center justify-between border-b border-transparent px-8 py-4 text-white data-fixed:fixed data-fixed:top-0 data-fixed:translate-y-0"
 >
-  <a class="flex items-center gap-3 hover:text-default!" href="#">
+  <a class="flex items-center gap-3 hover:text-current" href="#">
     <span class="sr-only">Astro</span>
     <Icon name="logomark" class="size-10" aria-hidden="true" />
     <Icon name="wordmark" class="hidden h-4 sm:block" aria-hidden="true" />
@@ -50,7 +50,7 @@ const navItems: Array<NavItem> = [
     </div>
     <dialog
       id="menu-modal"
-      class="bg-default text-default m-0 h-dvh max-h-none w-dvw max-w-none px-8 py-4"
+      class="bg-default text-default m-0 h-dvh max-h-none w-full max-w-none px-8 py-4"
     >
       <div class="space-y-4">
         <div class="text-right">
@@ -111,7 +111,7 @@ const navItems: Array<NavItem> = [
   const observer = new IntersectionObserver(
     ([entry]) => {
       if (entry) {
-        header.classList.toggle("fixed-header", !entry.isIntersecting);
+        header.toggleAttribute("data-fixed", !entry.isIntersecting);
       }
     },
     { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` },
@@ -132,12 +132,3 @@ const navItems: Array<NavItem> = [
     }
   </style>
 </noscript>
-
-<style>
-  @reference "../styles/index.css";
-
-  .fixed-header {
-    @apply fixed top-0 translate-y-0;
-    @apply border-default bg-default text-default;
-  }
-</style>

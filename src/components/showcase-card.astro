@@ -12,10 +12,10 @@ const widths = [450, 800];
 const sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw";
 ---
 
-<a class="group aspect-video hover:text-default!" href={site.data.url}>
-  <figure class="relative h-full w-full overflow-hidden">
+<a class="group hover:text-default aspect-video" href={site.data.url}>
+  <figure class="relative size-full overflow-hidden">
     <Image
-      class="h-full w-full object-cover transition-[scale,opacity] duration-300 group-hover:scale-110 group-hover:opacity-20 group-focus:scale-110 group-focus:opacity-20 motion-reduce:transition-none"
+      class="size-full object-cover transition-[scale,opacity] duration-300 group-hover:scale-110 group-hover:opacity-20 group-focus-visible:scale-110 group-focus-visible:opacity-20 motion-reduce:transition-none"
       src={site.data.image}
       widths={widths}
       sizes={sizes}
@@ -23,11 +23,13 @@ const sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw";
       alt=""
     />
     <figcaption class="absolute inset-0">
-      <div class="flex h-full flex-col items-center justify-center gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100 motion-reduce:transition-none [@media(hover:none)]:bg-default/75 [@media(hover:none)]:opacity-100">
-        <h3 class="text-center font-extrabold uppercase text-xl">
+      <div class="hover-none:bg-default/75 hover-none:opacity-100 flex h-full flex-col items-center justify-center gap-2 px-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
+        <h3 class="text-center text-xl font-extrabold uppercase">
           {site.data.title}
         </h3>
-        <p class="border border-current px-4 py-2">{site.data.url}</p>
+        <p class="max-w-full truncate border border-current px-4 py-2">
+          {site.data.url}
+        </p>
       </div>
     </figcaption>
   </figure>

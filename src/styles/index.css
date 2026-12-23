@@ -2,6 +2,8 @@
 @import "./global.css";
 @import "./theme.css";
 
+@custom-variant hover-none (@media (hover: none));
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 

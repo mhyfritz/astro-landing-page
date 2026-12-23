@@ -11,14 +11,14 @@
   }
 }
 
-@layer components {
-  .gradient-text {
-    @apply bg-clip-text text-transparent;
-    @apply bg-linear-to-br from-indigo-500 via-fuchsia-500 to-pink-500;
-  }
+@utility gradient-text {
+  @apply bg-linear-to-br from-indigo-500 via-fuchsia-500 to-pink-500 bg-clip-text text-transparent;
+}
 
+@layer components {
   .content-surface {
     position: relative;
+    isolation: isolate;
     background-image:
       radial-gradient(
         ellipse 60% 35rem at 50% 0%,
@@ -41,6 +41,7 @@
     content: "";
     position: absolute;
     inset: 0;
+    z-index: -1;
     pointer-events: none;
     background-image: radial-gradient(
       circle,
@@ -62,6 +63,7 @@
     position: absolute;
     top: 0;
     inset-inline: 0;
+    z-index: -1;
     height: 1px;
     pointer-events: none;
     background: linear-gradient(
