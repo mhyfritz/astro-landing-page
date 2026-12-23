@@ -3,8 +3,6 @@
 </div>
 
 <script>
-  import invariant from "tiny-invariant";
-
   const COUNT = 800;
   const SPEED = 0.1;
 
@@ -55,19 +53,23 @@
   const stars = Array.from({ length: COUNT }, () => new Star(0, 0, 0));
   let rafId = 0;
 
-  const canvas = document.querySelector(
-    "#starfield-canvas",
-  ) as HTMLCanvasElement;
-  invariant(canvas, "canvas should not be null");
+  const canvas = document.querySelector<HTMLCanvasElement>("#starfield-canvas");
+  if (!canvas) {
+    throw new Error("canvas should not be null");
+  }
   const ctx = canvas.getContext("2d");
 
-  const container = document.querySelector("#starfield") as HTMLElement;
-  invariant(container, "container should not be null");
+  const container = document.querySelector<HTMLElement>("#starfield");
+  if (!container) {
+    throw new Error("container should not be null");
+  }
   const resizeObserver = new ResizeObserver(setup);
   resizeObserver.observe(container);
 
   function setup() {
-    invariant(ctx, "canvas context should not be null");
+    if (!ctx || !canvas || !container) {
+      throw new Error("starfield elements should not be null");
+    }
     rafId > 0 && cancelAnimationFrame(rafId);
 
     const { clientWidth: width, clientHeight: height } = container;
@@ -91,7 +93,9 @@
   }
 
   function frame() {
-    invariant(ctx, "canvas context should not be null");
+    if (!ctx || !container) {
+      throw new Error("starfield elements should not be null");
+    }
     const { clientWidth: width, clientHeight: height } = container;
 
     for (const star of stars) {

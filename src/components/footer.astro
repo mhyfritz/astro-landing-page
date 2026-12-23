@@ -32,18 +32,16 @@ const links: Array<FooterLink> = [
     <HeroImage />
   </div>
   <ul class="relative grid grid-cols-2 gap-4 sm:grid-cols-4">
-    {
-      links.map((link) => (
-        <li>
-          <a
-            class="flex size-16 items-center justify-center rounded-full border-2 border-current p-4"
-            href={link.url}
-          >
-            <span class="sr-only">{link.description}</span>
-            <Icon class="size-full" name={link.icon} />
-          </a>
-        </li>
-      ))
-    }
+    {links.map((link) => (
+      <li>
+        <a
+          class="flex size-16 items-center justify-center rounded-full border-2 border-current p-4"
+          href={link.url}
+        >
+          <span class="sr-only">{link.description}</span>
+          <Icon class="size-full" name={link.icon} />
+        </a>
+      </li>
+    ))}
   </ul>
 </footer>

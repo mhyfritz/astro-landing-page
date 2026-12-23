@@ -1,5 +1,6 @@
 /** @type {import("prettier").Config} */
 const config = {
+  tailwindStylesheet: "./src/styles/index.css",
   plugins: [
     "prettier-plugin-astro",
     "prettier-plugin-tailwindcss", // MUST come last

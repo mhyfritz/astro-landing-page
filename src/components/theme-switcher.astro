@@ -22,16 +22,18 @@ import { Icon } from "astro-icon/components";
 </button>
 
 <script>
-  import invariant from "tiny-invariant";
-
   const themes = ["light", "dark"];
   const button = document.querySelector("#theme-switcher");
-  invariant(button, "button should not be null");
+  if (!button) {
+    throw new Error("theme-switcher button should not be null");
+  }
 
   const getThemeCurrent = () => document.documentElement.dataset.theme;
   const getThemeNext = () => {
     const themeCurrent = getThemeCurrent();
-    invariant(themeCurrent, "themeCurrent should not be undefined");
+    if (!themeCurrent) {
+      throw new Error("themeCurrent should not be undefined");
+    }
     const indexThemeCurrent = themes.indexOf(themeCurrent);
     return themes[(indexThemeCurrent + 1) % themes.length];
   };
@@ -58,6 +60,8 @@ import { Icon } from "astro-icon/components";
 </script>
 
 <style>
+  @reference "../styles/index.css";
+
   :global(.fixed-header) #theme-switcher {
     @apply ml-0 scale-100;
   }

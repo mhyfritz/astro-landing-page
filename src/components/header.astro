@@ -14,7 +14,7 @@ const navItems: Array<NavItem> = [
   id="page-header"
   class="absolute bottom-0 z-20 flex w-full items-center justify-between border-b border-transparent px-8 py-4 text-white"
 >
-  <a class="flex items-center gap-3 hover:!text-default" href="#">
+  <a class="flex items-center gap-3 hover:text-default!" href="#">
     <h1 class="sr-only">Astro</h1>
     <Icon name="logomark" class="size-10" />
     <Icon name="wordmark" class="hidden h-4 sm:block" />
@@ -23,15 +23,13 @@ const navItems: Array<NavItem> = [
     <div class="flex items-center gap-6">
       <nav class="hidden sm:block">
         <ul class="flex items-center gap-6">
-          {
-            navItems.map(({ title, url }) => (
-              <li>
-                <a class="text-sm" href={url}>
-                  {title}
-                </a>
-              </li>
-            ))
-          }
+          {navItems.map(({ title, url }) => (
+            <li>
+              <a class="text-sm" href={url}>
+                {title}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
       <button
@@ -44,68 +42,59 @@ const navItems: Array<NavItem> = [
       </button>
       <ThemeSwitcher />
     </div>
-    <div id="menu-modal" class="modal hidden" aria-hidden="true">
-      <div class="fixed inset-0 bg-default px-8 py-4 text-default">
-        <div class="space-y-4" role="dialog" aria-modal="true">
-          <header class="text-right">
-            <button
-              id="close-nav-button"
-              type="button"
-              class="btn"
-              aria-label="Close navigation"
-            >
-              <Icon name="mdi:close" class="size-8" />
-            </button>
-          </header>
-          <div class="flex justify-center">
-            <Icon name="logomark" class="size-16" />
-          </div>
-          <nav>
-            <ul class="flex flex-col">
-              {
-                navItems.map(({ title, url }) => (
-                  <li>
-                    <a class="block py-4 text-center text-xl" href={url}>
-                      {title}
-                    </a>
-                  </li>
-                ))
-              }
-            </ul>
-          </nav>
+    <dialog
+      id="menu-modal"
+      class="bg-default text-default m-0 h-dvh max-h-none w-dvw max-w-none px-8 py-4"
+    >
+      <div class="space-y-4">
+        <header class="text-right">
+          <button
+            id="close-nav-button"
+            type="button"
+            class="btn"
+            aria-label="Close navigation"
+          >
+            <Icon name="mdi:close" class="size-8" />
+          </button>
+        </header>
+        <div class="flex justify-center">
+          <Icon name="logomark" class="size-16" />
         </div>
+        <nav>
+          <ul class="flex flex-col">
+            {navItems.map(({ title, url }) => (
+              <li>
+                <a class="block py-4 text-center text-xl" href={url}>
+                  {title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
-    </div>
+    </dialog>
   </div>
 </header>
 
 <script>
-  import MicroModal from "micromodal";
-  import invariant from "tiny-invariant";
-
-  const menuModalId = "menu-modal";
-
-  const header = document.querySelector("#page-header") as HTMLElement;
+  const header = document.querySelector<HTMLElement>("#page-header");
   const page = document.documentElement;
-  const menu = document.querySelector(`#${menuModalId} ul`);
+  const dialog = document.querySelector<HTMLDialogElement>("#menu-modal");
+  const menu = dialog?.querySelector("ul");
   const openNavButton = document.querySelector("#open-nav-button");
   const closeNavButton = document.querySelector("#close-nav-button");
 
-  invariant(header, "header should not be null");
-  invariant(menu, "menu should not be null");
-  invariant(openNavButton, "openNavButton should not be null");
-  invariant(closeNavButton, "closeNavButton should not be null");
+  if (!header || !dialog || !menu || !openNavButton || !closeNavButton) {
+    throw new Error("Header navigation elements are missing");
+  }
 
-  const openMenu = () => {
-    MicroModal.show(menuModalId, { disableScroll: true });
-  };
+  openNavButton.addEventListener("click", () => {
+    dialog.showModal();
+  });
 
-  const closeMenu = () => {
-    MicroModal.close(menuModalId);
-  };
-
-  openNavButton.addEventListener("click", openMenu);
-  closeNavButton.addEventListener("click", closeMenu);
+  closeNavButton.addEventListener("click", () => {
+    dialog.close();
+  });
 
   document.addEventListener("scroll", () => {
     const d = page.clientHeight - page.scrollTop - header.offsetHeight;
@@ -114,7 +103,7 @@ const navItems: Array<NavItem> = [
 
   menu.addEventListener("click", (event) => {
     if ((event.target as HTMLElement).tagName === "A") {
-      closeMenu();
+      dialog.close();
     }
   });
 </script>
@@ -128,11 +117,10 @@ const navItems: Array<NavItem> = [
 </noscript>
 
 <style>
+  @reference "../styles/index.css";
+
   .fixed-header {
-    @apply fixed bottom-auto top-0;
+    @apply fixed top-0 bottom-auto;
     @apply border-default bg-default text-default;
-  }
-  .modal.is-open {
-    @apply block;
   }
 </style>

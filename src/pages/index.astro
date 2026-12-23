@@ -1,5 +1,5 @@
 ---
-import "@fontsource-variable/inter";
+import { Font } from "astro:assets";
 import Compatibility from "~/components/compatibility.astro";
 import Features from "~/components/features.astro";
 import Footer from "~/components/footer.astro";
@@ -25,6 +25,8 @@ const description =
 
     <title>Astro Landing Page</title>
     <meta name="description" content={description} />
+
+    <Font cssVariable="--font-inter" preload />
 
     <!-- social media -->
     <meta property="og:title" content="Astro" />
@@ -58,9 +60,7 @@ const description =
         });
     </script>
   </head>
-  <body
-    class="h-full overflow-x-hidden bg-default text-default text-base selection:bg-secondary selection:text-white"
-  >
+  <body class="h-full overflow-x-hidden bg-default text-default text-base selection:bg-secondary selection:text-white">
     <Header />
     <Splash />
     <div class="space-y-24 px-8 py-32">

@@ -17,13 +17,9 @@ const sizes = "(min-width: 640px) 42vw, 67vw";
     <HeroImage />
   </div>
   <div class="relative grid h-full place-items-center sm:grid-cols-2">
-    <h2
-      class="flex flex-col items-center gap-2 self-end sm:gap-4 sm:self-auto sm:justify-self-end"
-    >
+    <h2 class="flex flex-col items-center gap-2 self-end sm:gap-4 sm:self-auto sm:justify-self-end">
       <Icon name="logomark" class="size-20 text-white md:size-32" />
-      <div
-        class="gradient-text text-center font-extrabold tracking-tighter text-6xl md:text-8xl"
-      >
+      <div class="gradient-text text-center font-extrabold tracking-tighter text-6xl md:text-8xl">
         Build fast
         <br /> websites,
         <br /> faster.
@@ -38,7 +34,8 @@ const sizes = "(min-width: 640px) 42vw, 67vw";
         src={astronautImage}
         widths={widths}
         sizes={sizes}
-        loading="eager"
+        layout="constrained"
+        priority
         alt="A floating astronaut in a space suit"
       />
     </div>
@@ -70,15 +67,15 @@ const sizes = "(min-width: 640px) 42vw, 67vw";
 
   @media (prefers-reduced-motion: reduce) {
     #astronaut {
-      @apply animate-none;
+      animation: none;
     }
 
     :global(#starfield) {
-      @apply hidden;
+      display: none;
     }
 
     #splash-bg-fallback {
-      @apply block;
+      display: block;
     }
   }
 </style>

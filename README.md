@@ -14,12 +14,13 @@
 
 - 💨 Tailwind CSS for styling
 - 🎨 Themeable
-  - CSS variables are defined in `src/styles/theme.css` and mapped to Tailwind classes (`tailwind.config.cjs`)
+  - CSS variables are defined in `src/styles/theme.css` and mapped to Tailwind classes in `src/styles/index.css`
 - 🌙 Dark mode
 - 📱 Responsive (layout, images, typography)
 - ♿ Accessible (as measured by https://web.dev/measure/)
 - 🔎 SEO-enabled (as measured by https://web.dev/measure/)
 - 🔗 Open Graph tags for social media sharing
+- 🧩 Icons with [Astro Icon](https://www.astroicon.dev/) (local SVGs and Iconify sets)
 - 💅 [Prettier](https://prettier.io/) setup for both [Astro](https://github.com/withastro/prettier-plugin-astro) and [Tailwind](https://github.com/tailwindlabs/prettier-plugin-tailwindcss)
 
 ## Commands

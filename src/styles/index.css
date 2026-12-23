@@ -1,2 +1,48 @@
-@import "global.css";
-@import "theme.css";
+@import "tailwindcss";
+@import "./global.css";
+@import "./theme.css";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: var(--theme-primary);
+  --color-secondary: var(--theme-secondary);
+
+  --text-color-default: var(--theme-text);
+  --text-color-offset: var(--theme-text-offset);
+
+  --background-color-default: var(--theme-background);
+  --background-color-offset: var(--theme-background-offset);
+
+  --border-color-default: var(--theme-border);
+}
+
+@theme {
+  /* Fluid typography scale matching tailwindcss-fluid-type defaults */
+  --text-xs: clamp(0.8681rem, 0.8626rem + 0.0274vw, 0.8889rem);
+  --text-xs--line-height: 1.6;
+  --text-sm: clamp(1rem, 0.989rem + 0.0548vw, 1.0417rem);
+  --text-sm--line-height: 1.6;
+  --text-base: clamp(1.125rem, 1.0921rem + 0.1645vw, 1.25rem);
+  --text-base--line-height: 1.6;
+  --text-lg: clamp(1.2656rem, 1.2039rem + 0.3084vw, 1.5rem);
+  --text-lg--line-height: 1.6;
+  --text-xl: clamp(1.4238rem, 1.3248rem + 0.495vw, 1.8rem);
+  --text-xl--line-height: 1.2;
+  --text-2xl: clamp(1.6018rem, 1.4549rem + 0.7345vw, 2.16rem);
+  --text-2xl--line-height: 1.2;
+  --text-3xl: clamp(1.802rem, 1.5941rem + 1.0394vw, 2.592rem);
+  --text-3xl--line-height: 1.2;
+  --text-4xl: clamp(2.0273rem, 1.7423rem + 1.4251vw, 3.1104rem);
+  --text-4xl--line-height: 1.1;
+  --text-5xl: clamp(2.2807rem, 1.8986rem + 1.9102vw, 3.7325rem);
+  --text-5xl--line-height: 1.1;
+  --text-6xl: clamp(2.5658rem, 2.0623rem + 2.5174vw, 4.479rem);
+  --text-6xl--line-height: 1.1;
+  --text-7xl: clamp(2.8865rem, 2.2317rem + 3.274vw, 5.3748rem);
+  --text-7xl--line-height: 1;
+  --text-8xl: clamp(3.2473rem, 2.4046rem + 4.2137vw, 6.4497rem);
+  --text-8xl--line-height: 1;
+  --text-9xl: clamp(3.6532rem, 2.5779rem + 5.3769vw, 7.7397rem);
+  --text-9xl--line-height: 1;
+}
