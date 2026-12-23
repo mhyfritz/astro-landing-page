@@ -17,8 +17,9 @@ const {
 } = Astro.props;
 
 const { generator, site, url } = Astro;
-const canonicalUrl = new URL(url.pathname, site);
-const image = new URL(ogImage, site);
+const baseUrl = site ?? url;
+const canonicalUrl = new URL(url.pathname, baseUrl);
+const image = new URL(ogImage, baseUrl);
 ---
 
 <!doctype html>
