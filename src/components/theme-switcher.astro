@@ -12,11 +12,21 @@ import { Icon } from "astro-icon/components";
   class="invisible -ml-12 origin-[right_center] scale-0 transition-[scale,margin,visibility] duration-500 motion-reduce:transition-none"
 >
   <span id="icon-theme-light">
-    <Icon name="mdi:white-balance-sunny" class="size-6" aria-hidden="true" />
+    <Icon
+      name="line-md:moon-filled-alt-to-sunny-filled-loop-transition"
+      class="size-6"
+      aria-hidden="true"
+      is:inline
+    />
     <span class="sr-only">Use light theme</span>
   </span>
   <span id="icon-theme-dark" class="hidden">
-    <Icon name="mdi:weather-night" class="size-6" aria-hidden="true" />
+    <Icon
+      name="line-md:sunny-filled-loop-to-moon-filled-alt-loop-transition"
+      class="size-6"
+      aria-hidden="true"
+      is:inline
+    />
     <span class="sr-only">Use dark theme</span>
   </span>
 </button>
@@ -29,6 +39,10 @@ import { Icon } from "astro-icon/components";
   if (!button) {
     throw new Error("theme-switcher button should not be null");
   }
+
+  const reducedMotionQuery = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
 
   const isValidTheme = (value: string | undefined): value is Theme =>
     value === "light" || value === "dark";
@@ -49,15 +63,30 @@ import { Icon } from "astro-icon/components";
     return themes[(indexThemeCurrent + 1) % themes.length];
   };
 
-  const updateIcon = () => {
+  const syncAnimation = (svg: SVGSVGElement, restart: boolean) => {
+    if (reducedMotionQuery.matches) {
+      svg.setCurrentTime?.(10);
+      svg.pauseAnimations?.();
+      return;
+    }
+    svg.unpauseAnimations?.();
+    if (restart) {
+      svg.setCurrentTime?.(0);
+    }
+  };
+
+  const updateIcon = (restart = false) => {
     const themeCurrent = getThemeCurrent();
     document
       .querySelector(`#icon-theme-${themeCurrent}`)
       ?.classList.add("hidden");
     const themeNext = getThemeNext();
-    document
-      .querySelector(`#icon-theme-${themeNext}`)
-      ?.classList.remove("hidden");
+    const nextContainer = document.querySelector(`#icon-theme-${themeNext}`);
+    nextContainer?.classList.remove("hidden");
+    const svg = nextContainer?.querySelector<SVGSVGElement>("svg");
+    if (svg) {
+      syncAnimation(svg, restart);
+    }
   };
 
   button.addEventListener("click", () => {
@@ -68,16 +97,21 @@ import { Icon } from "astro-icon/components";
     } catch {
       // Ignore storage errors in restricted browsing contexts
     }
-    updateIcon();
   });
 
-  const observer = new MutationObserver(updateIcon);
+  reducedMotionQuery.addEventListener("change", () => {
+    updateIcon(false);
+  });
+
+  const observer = new MutationObserver(() => {
+    updateIcon(true);
+  });
   observer.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-theme"],
   });
 
-  updateIcon();
+  updateIcon(false);
 </script>
 
 <style>
