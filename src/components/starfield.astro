@@ -1,10 +1,22 @@
-<div id="starfield" class="absolute inset-0">
-  <canvas id="starfield-canvas"></canvas>
+<div
+  id="starfield"
+  class="pointer-events-none absolute inset-0"
+  aria-hidden="true"
+>
+  <canvas id="starfield-canvas" class="block size-full"></canvas>
 </div>
 
 <script>
   const COUNT = 800;
   const SPEED = 0.1;
+  const DEPTH_RATE = 0.0675;
+  const VELOCITY_RATE = 0.0225;
+  const TARGET_FRAME_MS = 1000 / 60;
+  const MAX_DT = 3;
+  const MAX_DPR = 2;
+  const TRAIL_ALPHA = 0.4;
+  const BUCKET_COUNT = 8;
+  const BUCKET_STEP = 0.5;
 
   class Star {
     x: number;
@@ -21,48 +33,40 @@
       this.yPrev = y;
     }
 
+    reset(width: number, height: number) {
+      this.x = Math.random() * width - width / 2;
+      this.y = Math.random() * height - height / 2;
+      this.xPrev = this.x;
+      this.yPrev = this.y;
+      this.z = 0;
+    }
+
     update(width: number, height: number, speed: number) {
       this.xPrev = this.x;
       this.yPrev = this.y;
-      this.z += speed * 0.0675;
-      this.x += this.x * (speed * 0.0225) * this.z;
-      this.y += this.y * (speed * 0.0225) * this.z;
+      this.z += speed * DEPTH_RATE;
+      this.x += this.x * (speed * VELOCITY_RATE) * this.z;
+      this.y += this.y * (speed * VELOCITY_RATE) * this.z;
       if (
         this.x > width / 2 ||
         this.x < -width / 2 ||
         this.y > height / 2 ||
         this.y < -height / 2
       ) {
-        this.x = Math.random() * width - width / 2;
-        this.y = Math.random() * height - height / 2;
-        this.xPrev = this.x;
-        this.yPrev = this.y;
-        this.z = 0;
+        this.reset(width, height);
       }
     }
-
-    draw(ctx: CanvasRenderingContext2D) {
-      ctx.lineWidth = this.z;
-      ctx.beginPath();
-      ctx.moveTo(this.x, this.y);
-      ctx.lineTo(this.xPrev, this.yPrev);
-      ctx.stroke();
-    }
   }
 
-  const canvas = document.querySelector<HTMLCanvasElement>("#starfield-canvas");
-  if (!canvas) {
-    throw new Error("canvas should not be null");
-  }
-  const container = document.querySelector<HTMLElement>("#starfield");
-  if (!container) {
-    throw new Error("container should not be null");
-  }
-
-  const ctx = canvas.getContext("2d");
-  if (ctx) {
-    const context = ctx;
+  function init(
+    container: HTMLElement,
+    canvas: HTMLCanvasElement,
+    ctx: CanvasRenderingContext2D,
+  ) {
     const stars = Array.from({ length: COUNT }, () => new Star(0, 0, 0));
+    const buckets: Star[][] = Array.from({ length: BUCKET_COUNT }, () => []);
+    let width = 0;
+    let height = 0;
     let rafId = 0;
     let lastTime = 0;
     let isVisible = true;
@@ -82,7 +86,6 @@
       if (rafId > 0 || !isVisible || reducedMotionQuery.matches) {
         return;
       }
-      const { clientWidth: width, clientHeight: height } = container!;
       if (width === 0 || height === 0) {
         return;
       }
@@ -96,53 +99,76 @@
         return;
       }
 
-      const { clientWidth: width, clientHeight: height } = container!;
+      width = container.clientWidth;
+      height = container.clientHeight;
       if (width === 0 || height === 0) {
         return;
       }
 
-      const dpr = window.devicePixelRatio || 1;
-      canvas!.width = width * dpr;
-      canvas!.height = height * dpr;
-      canvas!.style.width = `${width}px`;
-      canvas!.style.height = `${height}px`;
-      context.scale(dpr, dpr);
+      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.scale(dpr, dpr);
 
       for (const star of stars) {
-        star.x = Math.random() * width - width / 2;
-        star.y = Math.random() * height - height / 2;
-        star.xPrev = star.x;
-        star.yPrev = star.y;
-        star.z = 0;
+        star.reset(width, height);
       }
 
-      context.translate(width / 2, height / 2);
-      context.fillStyle = "rgba(0, 0, 0, 0.4)";
-      context.strokeStyle = "white";
+      ctx.translate(width / 2, height / 2);
+      ctx.strokeStyle = "white";
       start();
     }
 
     function frame(now: number) {
-      if (!isVisible || reducedMotionQuery.matches) {
+      if (
+        !isVisible ||
+        reducedMotionQuery.matches ||
+        width === 0 ||
+        height === 0
+      ) {
         rafId = 0;
         return;
       }
 
-      const { clientWidth: width, clientHeight: height } = container!;
-      if (width === 0 || height === 0) {
-        rafId = 0;
-        return;
-      }
-
-      const dt = lastTime === 0 ? 1 : Math.min((now - lastTime) / 16.67, 3);
+      const dt =
+        lastTime === 0
+          ? 1
+          : Math.min((now - lastTime) / TARGET_FRAME_MS, MAX_DT);
       lastTime = now;
 
-      for (const star of stars) {
-        star.update(width, height, SPEED * dt);
-        star.draw(context);
+      for (const bucket of buckets) {
+        bucket.length = 0;
       }
 
-      context.fillRect(-width / 2, -height / 2, width, height);
+      const stepSpeed = SPEED * dt;
+      for (const star of stars) {
+        star.update(width, height, stepSpeed);
+        if (star.z > 0) {
+          const bucketIndex = Math.min(
+            Math.floor(star.z / BUCKET_STEP),
+            BUCKET_COUNT - 1,
+          );
+          buckets[bucketIndex]!.push(star);
+        }
+      }
+
+      for (let i = 0; i < BUCKET_COUNT; i++) {
+        const bucket = buckets[i]!;
+        if (bucket.length === 0) {
+          continue;
+        }
+        ctx.lineWidth = (i + 0.5) * BUCKET_STEP;
+        ctx.beginPath();
+        for (const star of bucket) {
+          ctx.moveTo(star.x, star.y);
+          ctx.lineTo(star.xPrev, star.yPrev);
+        }
+        ctx.stroke();
+      }
+
+      const fadeAlpha = 1 - (1 - TRAIL_ALPHA) ** dt;
+      ctx.fillStyle = `rgba(0, 0, 0, ${fadeAlpha.toFixed(3)})`;
+      ctx.fillRect(-width / 2, -height / 2, width, height);
       rafId = requestAnimationFrame(frame);
     }
 
@@ -167,5 +193,19 @@
 
     const resizeObserver = new ResizeObserver(setup);
     resizeObserver.observe(container);
+  }
+
+  const canvas = document.querySelector<HTMLCanvasElement>("#starfield-canvas");
+  if (!canvas) {
+    throw new Error("canvas should not be null");
+  }
+  const container = document.querySelector<HTMLElement>("#starfield");
+  if (!container) {
+    throw new Error("container should not be null");
+  }
+
+  const ctx = canvas.getContext("2d", { alpha: false });
+  if (ctx) {
+    init(container, canvas, ctx);
   }
 </script>
