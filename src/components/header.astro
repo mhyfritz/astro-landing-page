@@ -10,18 +10,24 @@ const navItems: Array<NavItem> = [
 ];
 ---
 
+<div
+  id="header-sentinel"
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-x-0 top-0 h-svh"
+></div>
+
 <header
   id="page-header"
-  class="absolute bottom-0 z-20 flex w-full items-center justify-between border-b border-transparent px-8 py-4 text-white"
+  class="absolute top-[100svh] z-20 flex w-full -translate-y-full items-center justify-between border-b border-transparent px-8 py-4 text-white"
 >
   <a class="flex items-center gap-3 hover:text-default!" href="#">
-    <h1 class="sr-only">Astro</h1>
-    <Icon name="logomark" class="size-10" />
-    <Icon name="wordmark" class="hidden h-4 sm:block" />
+    <span class="sr-only">Astro</span>
+    <Icon name="logomark" class="size-10" aria-hidden="true" />
+    <Icon name="wordmark" class="hidden h-4 sm:block" aria-hidden="true" />
   </a>
   <div>
     <div class="flex items-center gap-6">
-      <nav class="hidden sm:block">
+      <nav aria-label="Main navigation" class="hidden sm:block">
         <ul class="flex items-center gap-6">
           {navItems.map(({ title, url }) => (
             <li>
@@ -36,9 +42,9 @@ const navItems: Array<NavItem> = [
         id="open-nav-button"
         type="button"
         class="btn sm:hidden"
-        aria-label="Navigation"
+        aria-label="Open navigation menu"
       >
-        <Icon name="mdi:menu" class="size-8" />
+        <Icon name="mdi:menu" class="size-8" aria-hidden="true" />
       </button>
       <ThemeSwitcher />
     </div>
@@ -47,20 +53,20 @@ const navItems: Array<NavItem> = [
       class="bg-default text-default m-0 h-dvh max-h-none w-dvw max-w-none px-8 py-4"
     >
       <div class="space-y-4">
-        <header class="text-right">
+        <div class="text-right">
           <button
             id="close-nav-button"
             type="button"
             class="btn"
             aria-label="Close navigation"
           >
-            <Icon name="mdi:close" class="size-8" />
+            <Icon name="mdi:close" class="size-8" aria-hidden="true" />
           </button>
-        </header>
-        <div class="flex justify-center">
-          <Icon name="logomark" class="size-16" />
         </div>
-        <nav>
+        <div class="flex justify-center">
+          <Icon name="logomark" class="size-16" aria-hidden="true" />
+        </div>
+        <nav aria-label="Mobile navigation">
           <ul class="flex flex-col">
             {navItems.map(({ title, url }) => (
               <li>
@@ -78,13 +84,20 @@ const navItems: Array<NavItem> = [
 
 <script>
   const header = document.querySelector<HTMLElement>("#page-header");
-  const page = document.documentElement;
+  const sentinel = document.querySelector<HTMLElement>("#header-sentinel");
   const dialog = document.querySelector<HTMLDialogElement>("#menu-modal");
   const menu = dialog?.querySelector("ul");
   const openNavButton = document.querySelector("#open-nav-button");
   const closeNavButton = document.querySelector("#close-nav-button");
 
-  if (!header || !dialog || !menu || !openNavButton || !closeNavButton) {
+  if (
+    !header ||
+    !sentinel ||
+    !dialog ||
+    !menu ||
+    !openNavButton ||
+    !closeNavButton
+  ) {
     throw new Error("Header navigation elements are missing");
   }
 
@@ -96,13 +109,18 @@ const navItems: Array<NavItem> = [
     dialog.close();
   });
 
-  document.addEventListener("scroll", () => {
-    const d = page.clientHeight - page.scrollTop - header.offsetHeight;
-    header.classList.toggle("fixed-header", d < 0);
-  });
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry) {
+        header.classList.toggle("fixed-header", !entry.isIntersecting);
+      }
+    },
+    { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` },
+  );
+  observer.observe(sentinel);
 
   menu.addEventListener("click", (event) => {
-    if ((event.target as HTMLElement).tagName === "A") {
+    if (event.target instanceof Element && event.target.closest("a")) {
       dialog.close();
     }
   });
@@ -120,7 +138,7 @@ const navItems: Array<NavItem> = [
   @reference "../styles/index.css";
 
   .fixed-header {
-    @apply fixed top-0 bottom-auto;
+    @apply fixed top-0 translate-y-0;
     @apply border-default bg-default text-default;
   }
 </style>

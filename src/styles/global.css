@@ -1,9 +1,10 @@
 @layer base {
   a,
+  button,
   .btn {
-    @apply transition-colors duration-200;
+    @apply transition-colors duration-200 motion-reduce:transition-none;
     @apply hover:text-secondary;
-    @apply focus:ring-2 focus:ring-secondary focus:ring-offset-2 focus:ring-offset-transparent focus:outline-none;
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary;
   }
 
   body:has(dialog[open]) {

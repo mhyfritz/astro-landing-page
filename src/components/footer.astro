@@ -20,9 +20,9 @@ const links: Array<FooterLink> = [
     icon: "fa-brands:discord",
   },
   {
-    url: "https://twitter.com/astrodotbuild",
-    description: "Astro on Twitter",
-    icon: "fa-brands:twitter",
+    url: "https://x.com/astrodotbuild",
+    description: "Astro on X",
+    icon: "x",
   },
 ];
 ---
@@ -39,7 +39,7 @@ const links: Array<FooterLink> = [
           href={link.url}
         >
           <span class="sr-only">{link.description}</span>
-          <Icon class="size-full" name={link.icon} />
+          <Icon class="size-full" name={link.icon} aria-hidden="true" />
         </a>
       </li>
     ))}

@@ -20,7 +20,7 @@ const { items, title, url } = Astro.props;
       {items.map((item) => (
         <li>
           <a class="flex flex-col items-center gap-2" href={item.url}>
-            <Icon class="size-12" name={item.icon} />
+            <Icon class="size-12" name={item.icon} aria-hidden="true" />
             <span>{item.title}</span>
           </a>
         </li>

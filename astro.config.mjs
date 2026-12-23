@@ -14,7 +14,8 @@ export default defineConfig({
       provider: fontProviders.fontsource(),
       name: "Inter",
       cssVariable: "--font-inter",
-      weights: [400, 700, 800],
+      weights: [400, 800],
+      styles: ["normal"],
     },
   ],
 });

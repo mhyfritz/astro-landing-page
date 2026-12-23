@@ -5,10 +5,10 @@ import ShowcaseCard from "~/components/showcase-card.astro";
 
 const featuredSites = await getCollection(
   "showcase",
-  ({ data }) => "featured" in data,
+  ({ data }) => data.featured !== undefined,
 );
-const orderedSites = featuredSites.sort(
-  (a, b) => a.data.featured! - b.data.featured!,
+const orderedSites = featuredSites.toSorted(
+  (a, b) => (a.data.featured ?? 0) - (b.data.featured ?? 0),
 );
 ---
 

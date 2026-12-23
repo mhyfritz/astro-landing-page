@@ -1,4 +1,6 @@
+:root,
 [data-theme="light"] {
+  color-scheme: light;
   --theme-primary: var(--color-pink-500);
   --theme-secondary: var(--color-indigo-500);
   --theme-text: var(--color-gray-900);
@@ -8,7 +10,21 @@
   --theme-border: color-mix(in oklab, var(--color-gray-900) 10%, transparent);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --theme-primary: var(--color-pink-400);
+    --theme-secondary: var(--color-indigo-400);
+    --theme-text: var(--color-gray-50);
+    --theme-text-offset: var(--color-gray-400);
+    --theme-background: var(--color-gray-900);
+    --theme-background-offset: var(--color-gray-800);
+    --theme-border: color-mix(in oklab, var(--color-gray-50) 10%, transparent);
+  }
+}
+
 [data-theme="dark"] {
+  color-scheme: dark;
   --theme-primary: var(--color-pink-400);
   --theme-secondary: var(--color-indigo-400);
   --theme-text: var(--color-gray-50);

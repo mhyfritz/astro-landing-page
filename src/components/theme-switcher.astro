@@ -9,31 +9,42 @@ import { Icon } from "astro-icon/components";
 <button
   id="theme-switcher"
   type="button"
-  class="-ml-12 origin-[right_center] scale-0 transition-all duration-500"
+  class="invisible -ml-12 origin-[right_center] scale-0 transition-[scale,margin,visibility] duration-500 motion-reduce:transition-none"
 >
-  <div id="icon-theme-light">
-    <Icon name="mdi:white-balance-sunny" class="size-6" />
+  <span id="icon-theme-light">
+    <Icon name="mdi:white-balance-sunny" class="size-6" aria-hidden="true" />
     <span class="sr-only">Use light theme</span>
-  </div>
-  <div id="icon-theme-dark" class="hidden">
-    <Icon name="mdi:weather-night" class="size-6" />
+  </span>
+  <span id="icon-theme-dark" class="hidden">
+    <Icon name="mdi:weather-night" class="size-6" aria-hidden="true" />
     <span class="sr-only">Use dark theme</span>
-  </div>
+  </span>
 </button>
 
 <script>
-  const themes = ["light", "dark"];
+  const themes = ["light", "dark"] as const;
+  type Theme = (typeof themes)[number];
+
   const button = document.querySelector("#theme-switcher");
   if (!button) {
     throw new Error("theme-switcher button should not be null");
   }
 
-  const getThemeCurrent = () => document.documentElement.dataset.theme;
-  const getThemeNext = () => {
-    const themeCurrent = getThemeCurrent();
-    if (!themeCurrent) {
-      throw new Error("themeCurrent should not be undefined");
+  const isValidTheme = (value: string | undefined): value is Theme =>
+    value === "light" || value === "dark";
+
+  const getThemeCurrent = (): Theme => {
+    const theme = document.documentElement.dataset.theme;
+    if (isValidTheme(theme)) {
+      return theme;
     }
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  };
+
+  const getThemeNext = (): Theme => {
+    const themeCurrent = getThemeCurrent();
     const indexThemeCurrent = themes.indexOf(themeCurrent);
     return themes[(indexThemeCurrent + 1) % themes.length];
   };
@@ -52,8 +63,18 @@ import { Icon } from "astro-icon/components";
   button.addEventListener("click", () => {
     const themeNext = getThemeNext();
     document.documentElement.dataset.theme = themeNext;
-    localStorage.setItem("theme", themeNext);
+    try {
+      localStorage.setItem("theme", themeNext);
+    } catch {
+      // Ignore storage errors in restricted browsing contexts
+    }
     updateIcon();
+  });
+
+  const observer = new MutationObserver(updateIcon);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
   });
 
   updateIcon();
@@ -63,6 +84,6 @@ import { Icon } from "astro-icon/components";
   @reference "../styles/index.css";
 
   :global(.fixed-header) #theme-switcher {
-    @apply ml-0 scale-100;
+    @apply visible ml-0 scale-100;
   }
 </style>

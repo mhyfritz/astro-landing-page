@@ -54,9 +54,9 @@ const features: Array<FeatureItem> = [
     {features.map(({ title, description, icon }) => (
       <li class="border-default bg-offset flex flex-col items-center gap-4 border p-6">
         <div class="size-16 rounded-full border-2 border-current p-3">
-          <Icon name={icon} class="size-full" />
+          <Icon name={icon} class="size-full" aria-hidden="true" />
         </div>
-        <p class="text-center text-xl font-extrabold">{title}</p>
+        <h3 class="text-center text-xl font-extrabold">{title}</h3>
         <p class="text-offset text-center text-sm">{description}</p>
       </li>
     ))}

@@ -17,8 +17,8 @@
   - CSS variables are defined in `src/styles/theme.css` and mapped to Tailwind classes in `src/styles/index.css`
 - 🌙 Dark mode
 - 📱 Responsive (layout, images, typography)
-- ♿ Accessible (as measured by https://web.dev/measure/)
-- 🔎 SEO-enabled (as measured by https://web.dev/measure/)
+- ♿ Accessible (as measured by https://pagespeed.web.dev/)
+- 🔎 SEO-enabled (as measured by https://pagespeed.web.dev/)
 - 🔗 Open Graph tags for social media sharing
 - 🧩 Icons with [Astro Icon](https://www.astroicon.dev/) (local SVGs and Iconify sets)
 - 💅 [Prettier](https://prettier.io/) setup for both [Astro](https://github.com/withastro/prettier-plugin-astro) and [Tailwind](https://github.com/tailwindlabs/prettier-plugin-tailwindcss)
@@ -31,6 +31,7 @@
 | `npm run dev`          | Start local dev server at `localhost:4321`        |
 | `npm run build`        | Build your production site to `./dist/`           |
 | `npm run preview`      | Preview your build locally, before deploying      |
+| `npm run check`        | Run Astro and TypeScript type checks              |
 | `npm run astro ...`    | Run CLI commands like `astro add`, `astro check`  |
 | `npm run astro --help` | Get help using the Astro CLI                      |
 | `npm run format`       | Format code with [Prettier](https://prettier.io/) |

@@ -7,10 +7,7 @@ export interface Props {
 const { title, id } = Astro.props;
 ---
 
-<section
-  id={id}
-  class="flex scroll-mt-24 flex-col items-center gap-4 space-y-8"
->
+<section id={id} class="flex scroll-mt-24 flex-col items-center gap-12">
   <div class="flex flex-col items-center gap-4">
     <slot name="eyebrow" />
     <h2 class="gradient-text text-center font-extrabold tracking-tight text-6xl">

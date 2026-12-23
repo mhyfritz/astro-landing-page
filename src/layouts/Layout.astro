@@ -1,0 +1,100 @@
+---
+import { Font } from "astro:assets";
+import "~/styles/index.css";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+
+const {
+  title = "Astro Landing Page",
+  description = "Build fast websites, faster. Astro is a new kind of site builder for the modern web. Lightning-fast performance meets powerful developer experience.",
+  ogImage = "social.jpg",
+  ogImageAlt = "Astro Landing Page",
+} = Astro.props;
+
+const { generator, site, url } = Astro;
+const canonicalUrl = new URL(url.pathname, site);
+const image = new URL(ogImage, site);
+---
+
+<!doctype html>
+<html lang="en" class="motion-safe:scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="generator" content={generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="theme-color"
+      content="#f9fafb"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#111827"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <Font cssVariable="--font-inter" preload />
+
+    <!-- social media -->
+    <meta property="og:title" content={title} />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- initialize theme -->
+    <script is:inline>
+      const validThemes = ["light", "dark"];
+      const getSavedTheme = () => {
+        try {
+          const saved = localStorage.getItem("theme");
+          return saved && validThemes.includes(saved) ? saved : null;
+        } catch {
+          return null;
+        }
+      };
+
+      const themeSaved = getSavedTheme();
+
+      if (themeSaved) {
+        document.documentElement.dataset.theme = themeSaved;
+      } else {
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        document.documentElement.dataset.theme = prefersDark ? "dark" : "light";
+      }
+
+      window
+        .matchMedia("(prefers-color-scheme: dark)")
+        .addEventListener("change", (event) => {
+          if (!getSavedTheme()) {
+            document.documentElement.dataset.theme = event.matches
+              ? "dark"
+              : "light";
+          }
+        });
+    </script>
+  </head>
+  <body class="bg-default text-default selection:bg-secondary overflow-x-clip text-base selection:text-white">
+    <a
+      href="#main-content"
+      class="bg-default text-default sr-only fixed top-4 left-4 z-50 rounded px-4 py-2 text-sm font-bold shadow-md focus:not-sr-only"
+    >
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

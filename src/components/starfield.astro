@@ -50,60 +50,122 @@
     }
   }
 
-  const stars = Array.from({ length: COUNT }, () => new Star(0, 0, 0));
-  let rafId = 0;
-
   const canvas = document.querySelector<HTMLCanvasElement>("#starfield-canvas");
   if (!canvas) {
     throw new Error("canvas should not be null");
   }
-  const ctx = canvas.getContext("2d");
-
   const container = document.querySelector<HTMLElement>("#starfield");
   if (!container) {
     throw new Error("container should not be null");
   }
-  const resizeObserver = new ResizeObserver(setup);
-  resizeObserver.observe(container);
 
-  function setup() {
-    if (!ctx || !canvas || !container) {
-      throw new Error("starfield elements should not be null");
-    }
-    rafId > 0 && cancelAnimationFrame(rafId);
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    const context = ctx;
+    const stars = Array.from({ length: COUNT }, () => new Star(0, 0, 0));
+    let rafId = 0;
+    let lastTime = 0;
+    let isVisible = true;
+    const reducedMotionQuery = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
 
-    const { clientWidth: width, clientHeight: height } = container;
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-    ctx.scale(dpr, dpr);
-
-    for (const star of stars) {
-      star.x = Math.random() * width - width / 2;
-      star.y = Math.random() * height - height / 2;
-      star.z = 0;
+    function stop() {
+      if (rafId > 0) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTime = 0;
     }
 
-    ctx.translate(width / 2, height / 2);
-    ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
-    ctx.strokeStyle = "white";
-    rafId = requestAnimationFrame(frame);
-  }
-
-  function frame() {
-    if (!ctx || !container) {
-      throw new Error("starfield elements should not be null");
-    }
-    const { clientWidth: width, clientHeight: height } = container;
-
-    for (const star of stars) {
-      star.update(width, height, SPEED);
-      star.draw(ctx);
+    function start() {
+      if (rafId > 0 || !isVisible || reducedMotionQuery.matches) {
+        return;
+      }
+      const { clientWidth: width, clientHeight: height } = container!;
+      if (width === 0 || height === 0) {
+        return;
+      }
+      lastTime = 0;
+      rafId = requestAnimationFrame(frame);
     }
 
-    ctx.fillRect(-width / 2, -height / 2, width, height);
-    rafId = requestAnimationFrame(frame);
+    function setup() {
+      stop();
+      if (reducedMotionQuery.matches) {
+        return;
+      }
+
+      const { clientWidth: width, clientHeight: height } = container!;
+      if (width === 0 || height === 0) {
+        return;
+      }
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas!.width = width * dpr;
+      canvas!.height = height * dpr;
+      canvas!.style.width = `${width}px`;
+      canvas!.style.height = `${height}px`;
+      context.scale(dpr, dpr);
+
+      for (const star of stars) {
+        star.x = Math.random() * width - width / 2;
+        star.y = Math.random() * height - height / 2;
+        star.xPrev = star.x;
+        star.yPrev = star.y;
+        star.z = 0;
+      }
+
+      context.translate(width / 2, height / 2);
+      context.fillStyle = "rgba(0, 0, 0, 0.4)";
+      context.strokeStyle = "white";
+      start();
+    }
+
+    function frame(now: number) {
+      if (!isVisible || reducedMotionQuery.matches) {
+        rafId = 0;
+        return;
+      }
+
+      const { clientWidth: width, clientHeight: height } = container!;
+      if (width === 0 || height === 0) {
+        rafId = 0;
+        return;
+      }
+
+      const dt = lastTime === 0 ? 1 : Math.min((now - lastTime) / 16.67, 3);
+      lastTime = now;
+
+      for (const star of stars) {
+        star.update(width, height, SPEED * dt);
+        star.draw(context);
+      }
+
+      context.fillRect(-width / 2, -height / 2, width, height);
+      rafId = requestAnimationFrame(frame);
+    }
+
+    reducedMotionQuery.addEventListener("change", () => {
+      if (reducedMotionQuery.matches) {
+        stop();
+      } else {
+        setup();
+      }
+    });
+
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
+      isVisible = entry.isIntersecting;
+      if (isVisible) {
+        start();
+      } else {
+        stop();
+      }
+    });
+    intersectionObserver.observe(container);
+
+    const resizeObserver = new ResizeObserver(setup);
+    resizeObserver.observe(container);
   }
 </script>

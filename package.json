@@ -8,8 +8,9 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
     "astro": "astro",
-    "format": "prettier --write **/*.astro .",
+    "format": "prettier --write .",
     "clean": "node -e \"for (const p of ['dist', '.astro', 'node_modules']) fs.rmSync(p, { recursive: true, force: true })\""
   },
   "devDependencies": {

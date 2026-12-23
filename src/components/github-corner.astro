@@ -2,7 +2,7 @@
 <a
   href="https://github.com/mhyfritz/astro-landing-page"
   aria-label="View source on GitHub"
-  class="absolute right-0 top-0 z-10 text-black hover:text-black focus:ring-0 focus:ring-offset-0"
+  class="absolute top-0 right-0 z-10 text-black hover:text-black focus-visible:-outline-offset-2"
 >
   <svg
     class="fill-white"
@@ -50,6 +50,12 @@
     }
     a .octo-arm {
       animation: octocat-wave 560ms ease-in-out;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a .octo-arm,
+    a:hover .octo-arm {
+      animation: none;
     }
   }
 </style>
